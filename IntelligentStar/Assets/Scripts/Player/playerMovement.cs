@@ -383,12 +383,12 @@ public class playerMovement : MonoBehaviour
     {
         float originalSpeed = moveSpeedBase;
 
-        moveSpeedBase *= 2f;
+        moveSpeedBase += 3f;
 
         yield return new WaitForSeconds(duration);
 
         //moveSpeedBase = originalSpeed;
-        moveSpeedBase /= 2f;
+        moveSpeedBase -= 3f;
     }
 
     public IEnumerator maxHealthUp(float duration)
