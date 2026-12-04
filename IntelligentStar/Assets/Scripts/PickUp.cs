@@ -21,9 +21,12 @@ public class PickUp : MonoBehaviour
 
     public WaveManager WM;
 
+    public LevelUI LUI;
+
     void Start()
     {
-        WM = FindFirstObjectByType<WaveManager>();
+        WM = FindAnyObjectByType<WaveManager>();
+        LUI = FindAnyObjectByType<LevelUI>();
         
         Array powerArray = Enum.GetValues(typeof(powers));
 
@@ -59,21 +62,25 @@ public class PickUp : MonoBehaviour
                 powerName = "Speed Up";
 
                 player.StartCoroutine(player.speedUp(3f));
+                LUI.addPowerUpIcon(this, 3f);
             break;
             case(powers.HEALTHUP):
                 powerName = "Max Health Up";
 
                 player.StartCoroutine(player.maxHealthUp(10f));
+                LUI.addPowerUpIcon(this, 10f);
             break;
             case(powers.NUKE):
                 powerName = "Nuke";
 
                 WM.StartCoroutine(WM.killAllZombies());
+                LUI.addPowerUpIcon(this, 3f);
             break;
             case(powers.INSTAKILL):
                 powerName = "Instant Kill";
 
                 player.arms.GetComponent<Gun>().StartCoroutine(player.arms.GetComponent<Gun>().instaKill(3f));
+                LUI.addPowerUpIcon(this, 3f);
             break;
         }
 
