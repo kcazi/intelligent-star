@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using UnityEngine.UI;
 
 public class playerMovement : MonoBehaviour
 {
@@ -65,6 +66,8 @@ public class playerMovement : MonoBehaviour
 
     private float nextAllowedDamageTime = 0f;
 
+    public Slider healthSlider;
+
     void Start()
     {
         gravity = gravityBase; // Set active gravity to base on start
@@ -88,6 +91,10 @@ public class playerMovement : MonoBehaviour
 
         lastDamageTime = Time.time;
         nextRegenTime = Time.time + regenDelay;
+
+        healthSlider.minValue = 0;
+        healthSlider.maxValue = maxHealth;
+        healthSlider.value = health;
     }
 
     void Update()
@@ -375,6 +382,11 @@ public class playerMovement : MonoBehaviour
         if (Time.time >= nextRegenTime)
         {
             health = Mathf.Min(health + 1, maxHealth);
+
+            healthSlider.maxValue = maxHealth;
+
+            healthSlider.value = health;
+
             nextRegenTime = Time.time + regenInterval;
         }
     }

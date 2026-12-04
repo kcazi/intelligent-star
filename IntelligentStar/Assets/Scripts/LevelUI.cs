@@ -17,7 +17,7 @@ public class LevelUI : MonoBehaviour
     }
 
     public void updateWaveCountUI(){
-        waveText.text = "Wave: " + WM.waveNumber;
+        waveText.text = "Wave: " + (WM.waveNumber + 1);
     }
 
     public void addPowerUpIcon(PickUp p, float duration)
