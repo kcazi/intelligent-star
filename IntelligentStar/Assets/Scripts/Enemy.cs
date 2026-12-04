@@ -115,6 +115,8 @@ public class Enemy : MonoBehaviour
         playerInRange = false;
         isAttacking = false;
 
+        RunStats.Kills++;
+
         DisableAttackHitbox();
 
         ZombieAnim.ResetTrigger("isAttack");

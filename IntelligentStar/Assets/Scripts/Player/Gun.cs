@@ -2,6 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using TMPro;
+using UnityEngine.UI;
 
 public class Gun : MonoBehaviour
 {
@@ -27,10 +29,26 @@ public class Gun : MonoBehaviour
     public float shotTime;
     public float baseDamage = 1;
 
+    [Header("Ammo Settings")]
+    public int magazineSize = 25;
+    public int currentAmmo;
+    public float reloadTime = 1.5f;
+    public bool autoReload = true;
+
+    public TMP_Text ammoText;
+    public Slider reloadBar;
+
+    private bool isReloading = false;
+
     private void Awake()
     {
         playerRenderer = player.GetComponent<SpriteRenderer>();
         gunRenderer = GetComponent<SpriteRenderer>();
+
+        currentAmmo = magazineSize;
+
+        if (reloadBar != null)
+            reloadBar.gameObject.SetActive(false);
     }
 
     // Update is called once per frame
@@ -75,15 +93,41 @@ public class Gun : MonoBehaviour
             }
         }
         
+        // Manual reload when pressing R
+        if (Keyboard.current.rKey.wasPressedThisFrame)
+        {
+            if (!isReloading && currentAmmo < magazineSize)
+            {
+                StartCoroutine(Reload());
+            }
+        }
+
+        // Prevent shooting while reloading
+        if (isReloading)
+            return;
+
+        // Fire the gun
         if (Mouse.current.leftButton.isPressed && canFire)
         {
-            canFire = false;
+            if (currentAmmo > 0)
+            {
+                canFire = false;
 
-            // Fire bullet
-            Instantiate(bullet, transform.position, Quaternion.identity);
+                // Use one bullet from the magazine
+                currentAmmo--;
 
-            // Eject bullet shell
-            EjectShell();
+                // Fire bullet
+                Instantiate(bullet, transform.position, Quaternion.identity);
+
+                // Eject bullet shell
+                EjectShell();
+
+                // Automatically reload when empty
+                if (currentAmmo == 0 && autoReload)
+                {
+                    StartCoroutine(Reload());
+                }
+            }
         }
 
     }
@@ -117,6 +161,42 @@ public class Gun : MonoBehaviour
         Destroy(shell, shellLifetime);
     }
 
+    private IEnumerator Reload()
+    {
+        if (isReloading || currentAmmo >= magazineSize)
+            yield break;
+
+        isReloading = true;
+
+        float elapsedTime = 0f;
+
+        if (reloadBar != null)
+        {
+            reloadBar.value = 0f;
+            reloadBar.gameObject.SetActive(true);
+        }
+
+        while (elapsedTime < reloadTime)
+        {
+            elapsedTime += Time.deltaTime;
+
+            if (reloadBar != null)
+            {
+                reloadBar.value = Mathf.Clamp01(elapsedTime / reloadTime);
+            }
+
+            yield return null;
+        }
+
+        currentAmmo = magazineSize;
+        isReloading = false;
+
+        if (reloadBar != null)
+        {
+            reloadBar.gameObject.SetActive(false);
+        }
+    }
+
     public IEnumerator instaKill(float duration)
     {
         baseDamage += 10f;
@@ -125,4 +205,20 @@ public class Gun : MonoBehaviour
 
         baseDamage -= 10f;
     }
+
+    private void LateUpdate()
+    {
+        if (ammoText != null)
+        {
+            ammoText.text = currentAmmo + " / " + magazineSize;
+        }
+    }
+    
+    private void OnDisable()
+    {
+        if (reloadBar != null)
+            reloadBar.gameObject.SetActive(false);
+    }
+    
+
 }

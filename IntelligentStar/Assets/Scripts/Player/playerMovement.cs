@@ -60,6 +60,9 @@ public class playerMovement : MonoBehaviour
     [Header("Damage Immunity")]
     public float immunityDuration = 0f;
 
+    [Header("Death Screen")]
+    public DeathScreen deathScreen;
+
     private float nextAllowedDamageTime = 0f;
 
     void Start()
@@ -92,9 +95,16 @@ public class playerMovement : MonoBehaviour
         if (playerAnim.GetBool("isDead"))
             return;
 
+        // testing scene stuff
+        if (Keyboard.current.kKey.wasPressedThisFrame)
+        {
+            health = 0;
+        }
+
         if (health <= 0)
         {
             playerDie();
+            return;
         }
 
         RegenerateHealth();
@@ -252,9 +262,27 @@ public class playerMovement : MonoBehaviour
 
     void playerDie()
     {
+        Debug.Log("playerDie() called!");
+
         gameObject.tag = "DeadPlayer";
         arms.SetActive(false);
+
+        playerAnim.speed = 1f;
         playerAnim.SetBool("isDead", true);
+
+        rb.linearVelocity = Vector2.zero;
+        isClimbing = false;
+        gravity = gravityBase;
+
+        if (deathScreen != null)
+        {
+            Debug.Log("Death screen reference found!");
+            deathScreen.ShowDeathScreen();
+        }
+        else
+        {
+            Debug.LogError("Death screen reference is missing!");
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
