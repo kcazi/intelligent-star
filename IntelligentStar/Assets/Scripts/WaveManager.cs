@@ -7,8 +7,9 @@ using Random = UnityEngine.Random;
 
 public class WaveManager : MonoBehaviour
 {
-    public List<Transform> spawnPoints; //List of spawnpoints in game
+    public List<Transform> spawnPoints = new List<Transform>(); //List of spawnpoints in game
     public List<GameObject> zomboList;//List of zombies spawned in
+    public playerMovement player; // to pass to each spawned zombo's script
     public int spawnerIndex; //Will be set to call a certain spawn point in the list
     public int waveNumber; //What what is the player on
     public GameObject enemyPrefab;
@@ -21,7 +22,8 @@ public class WaveManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        spawnPoints = new List<Transform>();
+        if (player == null) { player = FindFirstObjectByType<playerMovement>(); }
+        
         spawnedEnemies = 0;
         waveNumber = 0;
         canSpawn = true;
@@ -55,14 +57,22 @@ public class WaveManager : MonoBehaviour
 
     void spawnEnemy()
     {
+        if (spawnPoints.Count == 0) return;
+        
         spawnerIndex = Random.Range(0, spawnPoints.Count);
         GameObject Zombo = Instantiate(enemyPrefab, spawnPoints[spawnerIndex].transform.position, Quaternion.identity);
         zomboList.Add(Zombo);
-        float size = Random.Range(0.5f, 2.0f);
+
+        float size = Random.Range(0.8f, 1.4f);
         Enemy Zed = Zombo.GetComponent<Enemy>();
         Zed.HP = Mathf.Ceil(size * 5f);
         Zed.speed = 2f / size;
         Zombo.transform.localScale *= size;
+
+        // give the spawned zombie the reference to the player during runtime
+        NPC_Controller npc = Zombo.GetComponent<NPC_Controller>();
+        npc.player = player;
+
         spawnedEnemies++;
 
         //Wave 1 = 8 zombies, 2 = 10, 3 = 14, 4 = 22,...

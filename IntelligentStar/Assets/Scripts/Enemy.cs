@@ -124,7 +124,7 @@ public class Enemy : MonoBehaviour
 
         gameObject.layer = LayerMask.NameToLayer("DeadEnemy");
 
-        if (Random.Range(1,5) == 1)
+        if (Random.Range(1,15) == 1)
         {
             Debug.Log("item dropped");
 

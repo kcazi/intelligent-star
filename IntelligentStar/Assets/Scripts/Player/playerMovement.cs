@@ -326,6 +326,9 @@ public class playerMovement : MonoBehaviour
         // Apply damage
         health -= damage;
 
+        healthSlider.maxValue = maxHealth;
+        healthSlider.value = health;
+
         // Start immunity period
         nextAllowedDamageTime = Time.time + immunityDuration;
 

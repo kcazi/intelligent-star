@@ -130,7 +130,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.05, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -140,7 +140,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.15, y: 0.2}
+  m_Size: {x: 0.2, y: 0.2}
   m_EdgeRadius: 0
 --- !u!95 &6508358628297132305
 Animator:
@@ -214,6 +214,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5704241151973992862}
   - component: {fileID: 6058275897444153976}
+  - component: {fileID: -944421385920959632}
   - component: {fileID: 2421272438213186560}
   - component: {fileID: 1042425129784520813}
   - component: {fileID: 2046800373901107584}
@@ -262,6 +263,30 @@ MonoBehaviour:
   isDead: 0
   drop: {fileID: 6176696324095476110, guid: 98b736e8400ed1a4b82ceb0b44df11c1, type: 3}
   WM: {fileID: 0}
+--- !u!114 &-944421385920959632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771473515516488914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc6995c0d24264d4285dd5eb0371fd42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPC_Controller
+  currentNode: {fileID: 0}
+  path: []
+  player: {fileID: 0}
+  rb: {fileID: 0}
+  useWorldTagOnly: 0
+  upJumpForce: {x: 0, y: 10}
+  leftJumpForce: {x: -3, y: 5}
+  rightJumpForce: {x: 3, y: 5}
+  underNodeRepathDelay: 0.4
+  maxTimePerNode: 2.5
+  maxNodeHeightAbove: 0.75
+  currentState: 0
 --- !u!61 &2421272438213186560
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -278,7 +303,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -324,7 +349,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: d50031bc665b1714bb6e26d2009c842c, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -334,7 +359,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!95 &2046800373901107584
 Animator:
   serializedVersion: 7
