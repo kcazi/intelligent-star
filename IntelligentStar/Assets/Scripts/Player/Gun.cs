@@ -40,8 +40,11 @@ public class Gun : MonoBehaviour
 
     private bool isReloading = false;
 
+    AudioManager audiomanager;
+
     private void Awake()
     {
+        audiomanager = GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
         playerRenderer = player.GetComponent<SpriteRenderer>();
         gunRenderer = GetComponent<SpriteRenderer>();
 
@@ -118,6 +121,7 @@ public class Gun : MonoBehaviour
 
                 // Fire bullet
                 Instantiate(bullet, transform.position, Quaternion.identity);
+                audiomanager.PlaySFX(audiomanager.gunShoot);
 
                 // Eject bullet shell
                 EjectShell();
@@ -167,6 +171,7 @@ public class Gun : MonoBehaviour
             yield break;
 
         isReloading = true;
+        audiomanager.PlaySFX(audiomanager.reload);
 
         float elapsedTime = 0f;
 

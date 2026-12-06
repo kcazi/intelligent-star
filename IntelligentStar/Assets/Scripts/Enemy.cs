@@ -21,6 +21,13 @@ public class Enemy : MonoBehaviour
 
     public WaveManager WM;
 
+    AudioManager audiomanager;
+
+    void Awake()
+    {
+        audiomanager = GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
+    }
+
     void Start()
     {
         if (attackHitbox != null)
@@ -65,6 +72,8 @@ public class Enemy : MonoBehaviour
         nextAttackTime = Time.time + attackCooldown;
 
         ZombieAnim.SetTrigger("isAttack");
+
+        audiomanager.PlaySFX(audiomanager.zombieSwipe);
     }
 
     // Called by Animation Event
@@ -100,6 +109,8 @@ public class Enemy : MonoBehaviour
         if (isDead) return;
 
         HP -= dmg;
+
+        audiomanager.PlaySFX(audiomanager.zombieDamage);
 
         if (HP <= 0)
         {

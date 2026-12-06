@@ -68,6 +68,13 @@ public class playerMovement : MonoBehaviour
 
     public Slider healthSlider;
 
+    AudioManager audiomanager;
+
+    void Awake()
+    {
+        audiomanager = GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
+    }
+
     void Start()
     {
         gravity = gravityBase; // Set active gravity to base on start
@@ -325,6 +332,7 @@ public class playerMovement : MonoBehaviour
 
         // Apply damage
         health -= damage;
+        audiomanager.PlaySFX(audiomanager.playerDamage);
 
         healthSlider.maxValue = maxHealth;
         healthSlider.value = health;

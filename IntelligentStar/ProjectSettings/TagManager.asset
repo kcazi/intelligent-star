@@ -10,6 +10,7 @@ TagManager:
   - DeadPlayer
   - Environment
   - Ladder
+  - Audio
   layers:
   - Default
   - TransparentFX
